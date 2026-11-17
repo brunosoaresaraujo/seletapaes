@@ -5,21 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SELETA · Pães e Confeitaria</title>
   <meta name="description" content="SELETA Pães e Confeitaria — pão francês, confeitaria, lanches e café no Comercial Alpha Center, DF-140, Jardim Botânico, Brasília.">
-  <link rel="icon" type="image/png" href="assets/logo-seleta.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/webp" href="assets/hero-pao.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;600&display=swap"></noscript>
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-pao.webp" imagesrcset="assets/hero-pao-800.webp 800w, assets/hero-pao.webp 1264w" imagesizes="100vw" fetchpriority="high">
   <style>
     /* ===== Tokens · SELETA Direção visual ===== */
     :root{
       --creme:#F7F2E8;      /* fundo principal */
       --papel:#FFFCF6;      /* fundo de apoio / texto invertido */
       --trigo:#E8D7B7;      /* superfície secundária */
-      --dourado:#C69B52;    /* filetes e pequenos acentos */
+      --dourado:#C5901A;    /* dourado dos filetes da marca */
+      --forno:#CC800C;      /* laranja do forno (marca) */
       --mel:#75501E;        /* CTA e links */
       --mel-escuro:#5E3F15; /* hover do CTA */
-      --carvao:#25211B;     /* texto principal */
+      --carvao:#231F20;     /* preto da marca / texto principal */
 
       --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
       --sans:"Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -55,15 +60,14 @@
       --nav-h:72px;
       background:rgba(255,252,246,.94);
       backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-      box-shadow:0 1px 0 rgba(37,33,27,.08);
+      box-shadow:0 1px 0 rgba(35,31,32,.08);
     }
     .brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
     .brand img{
-      width:64px;height:64px;border-radius:50%;
-      box-shadow:0 6px 18px rgba(37,33,27,.14);
-      transition:width .35s var(--ease),height .35s var(--ease);
+      height:80px;width:auto;
+      transition:height .35s var(--ease);
     }
-    .is-scrolled .brand img{width:52px;height:52px}
+    .is-scrolled .brand img{height:62px}
 
     .nav{display:flex;align-items:center;gap:40px}
     .nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
@@ -87,7 +91,7 @@
     }
     .btn-primary{background:var(--mel);color:var(--papel)}
     .btn-primary:hover{background:var(--mel-escuro);transform:translateY(-1px)}
-    .btn-ghost{border-color:rgba(37,33,27,.28);color:var(--carvao)}
+    .btn-ghost{border-color:rgba(35,31,32,.28);color:var(--carvao)}
     .btn-ghost:hover{border-color:var(--mel);color:var(--mel)}
     .btn svg{width:18px;height:18px;flex-shrink:0}
     .nav .btn{padding:11px 20px}
@@ -96,7 +100,7 @@
     .menu-toggle{
       display:none;width:46px;height:46px;border:0;border-radius:50%;
       background:var(--papel);color:var(--carvao);cursor:pointer;
-      box-shadow:0 4px 14px rgba(37,33,27,.12);
+      box-shadow:0 4px 14px rgba(35,31,32,.12);
       align-items:center;justify-content:center;
     }
     .menu-toggle span{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
@@ -145,7 +149,7 @@
       letter-spacing:-.01em;color:var(--carvao);
     }
     .hero-title em{font-style:italic;font-weight:400;color:var(--mel)}
-    .hero-lead{margin:0 0 40px;max-width:440px;font-size:18px;line-height:30px;color:rgba(37,33,27,.82)}
+    .hero-lead{margin:0 0 40px;max-width:440px;font-size:18px;line-height:30px;color:rgba(35,31,32,.82)}
     .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
 
     /* ===== Slider de textos ===== */
@@ -163,7 +167,7 @@
     /* controles */
     .slider-nav{margin-left:auto;display:flex;align-items:center;gap:18px}
     .slider-count{margin:0;font:600 12px/16px var(--sans);letter-spacing:.14em;color:var(--carvao);min-width:52px}
-    .slider-count span{color:rgba(37,33,27,.45)}
+    .slider-count span{color:rgba(35,31,32,.45)}
     .slider-dots{display:flex;gap:8px}
     .slider-dot{
       position:relative;width:36px;height:20px;padding:0;border:0;background:none;cursor:pointer;
@@ -171,7 +175,7 @@
     .slider-dot::before,.slider-dot::after{
       content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;
     }
-    .slider-dot::before{background:rgba(37,33,27,.18)}
+    .slider-dot::before{background:rgba(35,31,32,.18)}
     .slider-dot::after{background:var(--mel);transform:scaleX(0);transform-origin:left}
     .slider-dot.is-done::after{transform:scaleX(1)}
     .slider-dot.is-active::after{animation:progress var(--slide-dur,6.5s) linear forwards}
@@ -179,7 +183,7 @@
     @keyframes progress{to{transform:scaleX(1)}}
     .slider-arrows{display:flex;gap:8px}
     .slider-arrow{
-      width:40px;height:40px;border-radius:50%;border:1px solid rgba(37,33,27,.22);
+      width:40px;height:40px;border-radius:50%;border:1px solid rgba(35,31,32,.22);
       background:rgba(255,252,246,.6);color:var(--carvao);cursor:pointer;
       display:inline-flex;align-items:center;justify-content:center;
       transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease);
@@ -191,17 +195,17 @@
     .hero-info{
       position:absolute;left:var(--pad);right:var(--pad);bottom:32px;
       display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;
-      padding-top:20px;border-top:1px solid rgba(37,33,27,.14);
-      font:400 13px/20px var(--sans);color:rgba(37,33,27,.78);
+      padding-top:20px;border-top:1px solid rgba(35,31,32,.14);
+      font:400 13px/20px var(--sans);color:rgba(35,31,32,.78);
     }
     .hero-info span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
     .hero-info strong{font-weight:600;color:var(--carvao)}
     .hero-info i{width:6px;height:6px;border-radius:50%;background:var(--dourado);display:inline-block}
 
     /* entrada suave */
-    .reveal{opacity:0;transform:translateY(16px);animation:reveal .9s var(--ease) forwards}
-    .reveal:nth-child(2){animation-delay:.12s}.reveal:nth-child(3){animation-delay:.24s}.reveal:nth-child(4){animation-delay:.36s}
-    .hero-info.reveal{animation-delay:.5s}
+    .reveal{opacity:0;transform:translateY(12px);animation:reveal .5s var(--ease) forwards}
+    .reveal:nth-child(2){animation-delay:.06s}.reveal:nth-child(3){animation-delay:.12s}.reveal:nth-child(4){animation-delay:.18s}
+    .hero-info.reveal{animation-delay:.25s}
     @keyframes reveal{to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){
       .reveal{animation:none;opacity:1;transform:none}
@@ -213,7 +217,7 @@
     .menu{
       position:relative;background:var(--papel);
       padding:clamp(72px, 8vw, 104px) var(--pad);
-      border-top:1px solid rgba(37,33,27,.06);
+      border-top:1px solid rgba(35,31,32,.06);
     }
     .menu-head{
       display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);
@@ -224,11 +228,11 @@
       letter-spacing:-.01em;color:var(--carvao);
     }
     .section-title em{font-style:italic;font-weight:400;color:var(--mel)}
-    .menu-lead{margin:0;color:rgba(37,33,27,.72)}
+    .menu-lead{margin:0;color:rgba(35,31,32,.72)}
     .nowrap{white-space:nowrap}
 
     /* abas */
-    .menu-tabs-wrap{position:relative;border-bottom:1px solid rgba(37,33,27,.12)}
+    .menu-tabs-wrap{position:relative;border-bottom:1px solid rgba(35,31,32,.12)}
     .menu-tabs{
       position:relative;display:flex;overflow-x:auto;scrollbar-width:none;
       scroll-snap-type:x proximity;
@@ -238,7 +242,7 @@
       flex:0 0 auto;display:flex;align-items:baseline;gap:10px;scroll-snap-align:start;
       padding:18px 22px 20px;border:0;background:none;cursor:pointer;
       font:600 13px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;
-      color:rgba(37,33,27,.5);transition:color .25s var(--ease);
+      color:rgba(35,31,32,.5);transition:color .25s var(--ease);
     }
     .menu-tab:first-child{padding-left:0}
     .menu-tab:hover,.menu-tab.is-active{color:var(--carvao)}
@@ -281,11 +285,11 @@
       padding:6px 12px;border-radius:99px;background:rgba(255,252,246,.92);
       font:600 11px/16px var(--sans);letter-spacing:.14em;color:var(--carvao);
     }
-    .menu-figure-count i{font-style:normal;color:rgba(37,33,27,.45)}
+    .menu-figure-count i{font-style:normal;color:rgba(35,31,32,.45)}
     .menu-figure-card{
       position:absolute;left:20px;bottom:20px;max-width:calc(100% - 40px);
       padding:14px 20px 16px;border-radius:4px;background:var(--papel);
-      box-shadow:0 10px 30px rgba(37,33,27,.16);
+      box-shadow:0 10px 30px rgba(35,31,32,.16);
       font:500 24px/1.1 var(--serif);color:var(--carvao);
     }
     .menu-figure-card small{
@@ -301,17 +305,17 @@
     .menu-hour i{width:6px;height:6px;border-radius:50%;background:var(--dourado)}
     .menu-title{margin:0 0 14px;font:500 clamp(32px,3.2vw,44px)/1.08 var(--serif);color:var(--carvao)}
     .menu-title em{font-style:italic;font-weight:400;color:var(--mel)}
-    .menu-intro{margin:0 0 22px;max-width:520px;color:rgba(37,33,27,.72)}
+    .menu-intro{margin:0 0 22px;max-width:520px;color:rgba(35,31,32,.72)}
     .menu-list{
       list-style:none;margin:0 0 28px;padding:0;
       display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;
     }
-    .menu-item{padding:15px 0;border-top:1px solid rgba(37,33,27,.1)}
+    .menu-item{padding:15px 0;border-top:1px solid rgba(35,31,32,.1)}
     .menu-item h4{
       display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
       margin:0 0 4px;font:600 16px/24px var(--sans);color:var(--carvao);
     }
-    .menu-item p{margin:0;font-size:14px;line-height:22px;color:rgba(37,33,27,.66)}
+    .menu-item p{margin:0;font-size:14px;line-height:22px;color:rgba(35,31,32,.66)}
     .tag{
       padding:2px 9px;border-radius:99px;background:var(--trigo);
       font:600 10px/16px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mel);
@@ -358,6 +362,145 @@
       .menu-cta{align-self:flex-start}
     }
 
+    /* ===== Seções comuns ===== */
+    .section{padding:clamp(72px, 8vw, 112px) var(--pad)}
+    .section-head{max-width:640px;margin-bottom:clamp(32px,4vw,52px)}
+    .section-head .section-title{margin-bottom:16px}
+    .section-lead{margin:0;color:rgba(35,31,32,.72);font-size:17px;line-height:28px}
+    .btn-light{background:var(--papel);color:var(--carvao)}
+    .btn-light:hover{background:var(--trigo)}
+    [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    [data-reveal].is-in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+    /* ===== Sobre ===== */
+    .about{background:var(--creme)}
+    .about-grid{
+      display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
+      gap:clamp(40px,6vw,96px);align-items:center;
+    }
+    .about-text .section-title{margin-bottom:24px}
+    .about-text p{margin:0 0 18px;max-width:540px;color:rgba(35,31,32,.78);font-size:17px;line-height:29px}
+    .about-pillars{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+    .about-pillars li{padding:18px 0;border-top:1px solid rgba(35,31,32,.12)}
+    .about-pillars b{display:block;margin-bottom:4px;font:500 24px/1.15 var(--serif);color:var(--carvao)}
+    .about-pillars span{font-size:14px;line-height:22px;color:rgba(35,31,32,.66)}
+    .about-figure{position:relative;margin:0}
+    .about-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 50%;border-radius:6px;background:var(--trigo)}
+    .about-figure::before{
+      content:"";position:absolute;inset:18px -18px -18px 18px;z-index:-1;
+      border:1px solid var(--dourado);border-radius:6px;
+    }
+    .about-badge{
+      position:absolute;left:-24px;bottom:36px;padding:18px 24px;border-radius:4px;
+      background:var(--papel);box-shadow:0 14px 36px rgba(35,31,32,.16);
+    }
+    .about-badge strong{display:block;font:500 44px/1 var(--serif);color:var(--mel)}
+    .about-badge span{display:block;margin-top:6px;font:600 11px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--carvao)}
+    .about-badge small{display:block;margin-top:2px;font-size:12px;color:rgba(35,31,32,.6)}
+
+    /* ===== Encomendas ===== */
+    .orders{background:var(--trigo)}
+    .orders-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+    .order-card{
+      display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:6px;
+      background:var(--papel);box-shadow:0 1px 0 rgba(35,31,32,.06);
+      transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+    }
+    .order-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,31,32,.12)}
+    .order-card .num{font:italic 400 22px/1 var(--serif);color:var(--dourado)}
+    .order-card h3{margin:18px 0 8px;font:500 28px/1.1 var(--serif);color:var(--carvao)}
+    .order-card p{margin:0 0 20px;font-size:14px;line-height:22px;color:rgba(35,31,32,.7)}
+    .order-card a{
+      margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+      font:600 13px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mel);
+    }
+    .order-card a svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+    .order-card a:hover svg{transform:translateX(4px)}
+    .steps{
+      list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:clamp(28px,3vw,40px) 0 0;
+      border-top:1px solid rgba(117,80,30,.28);
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;counter-reset:step;
+    }
+    .steps li{position:relative;padding-left:56px;counter-increment:step}
+    .steps li::before{
+      content:counter(step);position:absolute;left:0;top:-4px;
+      width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+      background:var(--mel);color:var(--papel);font:500 22px/1 var(--serif);
+    }
+    .steps b{display:block;margin-bottom:4px;font:600 16px/24px var(--sans)}
+    .steps span{font-size:14px;line-height:22px;color:rgba(35,31,32,.72)}
+    .orders-foot{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;
+      margin-top:clamp(32px,4vw,48px);
+    }
+    .orders-foot p{margin:0;max-width:560px;font-size:14px;color:rgba(35,31,32,.7)}
+
+    /* ===== Visite ===== */
+    .visit{background:var(--papel)}
+    .visit-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+    .visit-info .section-title{margin-bottom:28px}
+    .visit-block{padding:20px 0;border-top:1px solid rgba(35,31,32,.12)}
+    .visit-block h3{margin:0 0 10px;font:600 11px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mel)}
+    .visit-block p{margin:0;font-size:16px;line-height:26px}
+    .visit-block p small{display:block;color:rgba(35,31,32,.62);font-size:14px}
+    .hours{width:100%;border-collapse:collapse;font-size:15px}
+    .hours td{padding:5px 0}
+    .hours td:last-child{text-align:right;font-weight:600}
+    .hours tr.is-today td{color:var(--mel)}
+    .visit-block .open-status{
+      display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
+      padding:5px 12px;border-radius:99px;background:var(--creme);
+      font:600 12px/16px var(--sans);letter-spacing:.06em;
+    }
+    .open-status i{width:8px;height:8px;border-radius:50%;background:#8a8a80}
+    .open-status.is-open i{background:#4C8A57}
+    .open-status.is-closed i{background:#B5523B}
+    .visit-block .hours-note{margin:10px 0 0;font-size:13px;line-height:20px;color:rgba(35,31,32,.6)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .chips li{padding:6px 14px;border-radius:99px;background:var(--creme);font-size:13px;line-height:20px}
+    .visit-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    .visit-note{margin:16px 0 0;font-size:13px;line-height:20px;color:rgba(35,31,32,.6)}
+    .visit-map{position:relative;min-height:440px;border-radius:6px;overflow:hidden;background:var(--trigo)}
+    .visit-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.18) saturate(.9)}
+
+    /* ===== Rodapé ===== */
+    .footer{background:var(--carvao);color:rgba(255,252,246,.78);padding:clamp(56px,6vw,80px) var(--pad) 28px}
+    .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+    .footer-brand img{width:132px;height:auto;padding:14px 16px;border-radius:8px;background:var(--papel);margin-bottom:18px}
+    .footer-brand p{margin:0;max-width:300px;font:italic 400 24px/1.25 var(--serif);color:var(--papel)}
+    .footer h3{margin:0 0 16px;font:600 11px/16px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dourado)}
+    .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:22px}
+    .footer a{transition:color .2s}
+    .footer a:hover{color:var(--papel)}
+    .footer-bottom{
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+      margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,252,246,.14);
+      font-size:12px;line-height:20px;color:rgba(255,252,246,.5)
+    }
+    .footer-bottom a{color:rgba(255,252,246,.8)}
+
+    @media (max-width:1100px){
+      .orders-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:860px){
+      .about-grid,.visit-grid{grid-template-columns:1fr}
+      .about-figure{order:-1;max-width:480px}
+      .about-figure img{aspect-ratio:4/3}
+      .about-figure::before{inset:14px -10px -14px 10px}
+      .about-badge{left:16px;bottom:16px;padding:14px 18px}
+      .about-badge strong{font-size:36px}
+      .steps{grid-template-columns:1fr}
+      .visit-map{min-height:340px}
+    }
+    @media (max-width:560px){
+      .about-pillars{grid-template-columns:1fr}
+      .orders-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .visit-actions .btn,.orders-foot .btn{flex:1 1 100%}
+    }
+
     /* ===== Responsivo ===== */
     /* telas muito largas: a foto começa junto ao container e se funde no creme à esquerda */
     @media (min-width:1700px){
@@ -378,7 +521,7 @@
     }
     @media (max-width:860px){
       :root{--nav-h:76px}
-      .brand img{width:54px;height:54px}
+      .brand img{height:66px}
       .menu-toggle{display:inline-flex}
       .nav{
         position:fixed;inset:0;z-index:-1;
@@ -438,7 +581,7 @@
 
   <header class="site-header" id="topo">
     <a class="brand" href="#inicio" aria-label="SELETA Pães e Confeitaria — início">
-      <img src="assets/logo-seleta.webp" alt="SELETA Pães e Confeitaria" width="64" height="64">
+      <img src="assets/logo-seleta-188.webp" alt="SELETA Pães e Confeitaria" width="94" height="80" fetchpriority="low" decoding="async">
     </a>
 
     <nav class="nav" id="menu" aria-label="Menu principal">
@@ -449,10 +592,7 @@
         <li><a href="#encomendas">Encomendas</a></li>
         <li><a href="#visite">Visite</a></li>
       </ul>
-      <a class="btn btn-primary" href="https://wa.me/5561996933135" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Encomende
-      </a>
+      <a class="btn btn-primary" href="#visite">Como chegar</a>
     </nav>
 
     <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">
@@ -462,9 +602,9 @@
 
   <main>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-bg is-active" src="assets/hero-pao.webp" alt="" aria-hidden="true">
-      <img class="hero-bg" src="assets/hero-pizza.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="hero-bg" src="assets/hero-frango.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="hero-bg is-active" src="assets/hero-pao.webp" srcset="assets/hero-pao-800.webp 800w, assets/hero-pao.webp 1264w" sizes="100vw" width="1264" height="848" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+      <img class="hero-bg" src="assets/hero-pizza-1600.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="hero-bg" src="assets/hero-frango-1600.webp" alt="" aria-hidden="true" loading="lazy">
 
       <div class="hero-content">
         <h1 id="hero-title" class="sr-only">SELETA Pães e Confeitaria — Jardim Botânico, Brasília</h1>
@@ -489,7 +629,7 @@
 
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#cardapio">Conheça a SELETA</a>
-          <a class="btn btn-ghost" href="https://wa.me/5561996933135" target="_blank" rel="noopener">Fale no WhatsApp</a>
+          <a class="btn btn-ghost" href="#visite">Como chegar</a>
         </div>
       </div>
 
@@ -513,6 +653,28 @@
       </div>
     </section>
 
+    <!-- ===== Sobre ===== -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p class="eyebrow">Sobre a SELETA</p>
+          <h2 id="sobre-title" class="section-title">Uma padaria de bairro, <em>feita com cuidado</em>.</h2>
+          <p>A SELETA é parada certa no Jardim Botânico: o pão francês saindo cedo, lanches bem-feitos, café de verdade e uma equipe que recebe você com simpatia.</p>
+          <p>Aqui os proprietários estão presentes no dia a dia, o ambiente é limpo e tranquilo, e a mesa serve tanto para o café da manhã de sozinho quanto para o almoço com a família ou o grupo de ciclistas depois do pedal.</p>
+          <ul class="about-pillars">
+            <li><b>Pão de verdade</b><span>O pão francês é o que os clientes mais elogiam.</span></li>
+            <li><b>Atendimento próximo</b><span>Equipe simpática e donos sempre por perto.</span></li>
+            <li><b>Para ficar ou levar</b><span>Mesas no local, retirada e entrega.</span></li>
+            <li><b>Fácil de chegar</b><span>Estacionamento gratuito e acesso para cadeirantes.</span></li>
+          </ul>
+        </div>
+        <figure class="about-figure" data-reveal>
+          <img src="assets/hero-pao.webp" alt="Pães frescos da SELETA" loading="lazy">
+          <figcaption class="about-badge"><strong>4,3</strong><span>Nota no Google</span><small>+1.300 avaliações de clientes</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===== Cardápio ===== -->
     <section class="menu" id="cardapio" aria-labelledby="cardapio-title">
       <div class="menu-head">
@@ -520,7 +682,7 @@
           <p class="eyebrow">Cardápio</p>
           <h2 id="cardapio-title" class="section-title">Do café da manhã <span class="nowrap">ao <em>fim do dia</em>.</span></h2>
         </div>
-        <p class="menu-lead">Escolha uma categoria e veja os destaques. A disponibilidade muda ao longo do dia — na dúvida, chame no WhatsApp.</p>
+        <p class="menu-lead">Escolha uma categoria e veja os destaques. A disponibilidade muda ao longo do dia — na dúvida, pergunte à equipe na padaria.</p>
       </div>
 
       <div class="menu-tabs-wrap">
@@ -554,7 +716,7 @@
               <li class="menu-item"><h4>Pão integral</h4><p>Com grãos, para o dia a dia.</p></li>
               <li class="menu-item"><h4>Baguete</h4><p>Ideal para torradas, bruschettas e lanches.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20p%C3%A3es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
         <div class="menu-panel" role="tabpanel" id="painel-confeitaria" aria-labelledby="tab-confeitaria" hidden>
@@ -575,7 +737,7 @@
               <li class="menu-item"><h4>Sonho</h4><p>Recheio cremoso e açúcar por cima.</p></li>
               <li class="menu-item"><h4>Docinhos para festas <span class="tag tag-encomenda">Sob encomenda</span></h4><p>Brigadeiros e clássicos de festa.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20confeitaria." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
         <div class="menu-panel" role="tabpanel" id="painel-lanches" aria-labelledby="tab-lanches" hidden>
@@ -596,12 +758,12 @@
               <li class="menu-item"><h4>Misto quente</h4><p>Na chapa, do jeito clássico.</p></li>
               <li class="menu-item"><h4>Sanduíche natural</h4><p>Leve, para o lanche da tarde.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20salgados%20%26%20lanches." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
         <div class="menu-panel" role="tabpanel" id="painel-pizzas" aria-labelledby="tab-pizzas" hidden>
           <figure class="menu-figure">
-            <img src="assets/hero-pizza.webp" alt="Pizzas da SELETA" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+            <img src="assets/hero-pizza-1600.webp" alt="Pizzas da SELETA" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
             <span class="menu-figure-ph" aria-hidden="true">Pizzas</span>
             <span class="menu-figure-count" aria-hidden="true">04 <i>/ 06</i></span>
             <figcaption class="menu-figure-card"><small>Destaque da casa</small>Calabresa</figcaption>
@@ -617,12 +779,12 @@
               <li class="menu-item"><h4>Frango com catupiry</h4><p>Frango desfiado e catupiry cremoso.</p></li>
               <li class="menu-item"><h4>Marguerita</h4><p>Tomate, mussarela e manjericão.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20pizzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
         <div class="menu-panel" role="tabpanel" id="painel-frango" aria-labelledby="tab-frango" hidden>
           <figure class="menu-figure">
-            <img src="assets/hero-frango.webp" alt="Frango assado da SELETA" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+            <img src="assets/hero-frango-1600.webp" alt="Frango assado da SELETA" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
             <span class="menu-figure-ph" aria-hidden="true">Frango assado</span>
             <span class="menu-figure-count" aria-hidden="true">05 <i>/ 06</i></span>
             <figcaption class="menu-figure-card"><small>Destaque da casa</small>Frango inteiro</figcaption>
@@ -637,7 +799,7 @@
               <li class="menu-item"><h4>Farofa da casa</h4><p>O acompanhamento indispensável.</p></li>
               <li class="menu-item"><h4>Maionese</h4><p>Cremosa, para completar o almoço.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20frango%20assado." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
         <div class="menu-panel" role="tabpanel" id="painel-cafes" aria-labelledby="tab-cafes" hidden>
@@ -658,12 +820,127 @@
               <li class="menu-item"><h4>Sucos naturais</h4><p>Feitos na hora.</p></li>
               <li class="menu-item"><h4>Cervejas</h4><p>Geladas, para o fim do dia.</p></li>
             </ul>
-            <a class="btn btn-primary menu-cta" href="https://wa.me/5561996933135?text=Ol%C3%A1%2C%20SELETA%21%20Gostaria%20de%20saber%20mais%20sobre%20caf%C3%A9s%20%26%20bebidas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a>
+            <a class="btn btn-primary menu-cta" href="#visite">Visite a SELETA</a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ===== Encomendas ===== -->
+    <section class="section orders" id="encomendas" aria-labelledby="encomendas-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Encomendas</p>
+        <h2 id="encomendas-title" class="section-title">Para a sua mesa, <em>do jeito que você precisa</em>.</h2>
+        <p class="section-lead">Almoço de domingo, festa ou reunião em família: encomende com antecedência e retire fresquinho.</p>
+      </div>
+
+      <div class="orders-grid" data-reveal>
+        <article class="order-card"><span class="num">01</span><h3>Frango assado</h3><p>Inteiro ou meio, temperado e assado lentamente. Com farofa e maionese da casa.</p><a href="#visite">Onde encomendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+        <article class="order-card"><span class="num">02</span><h3>Docinhos para festas</h3><p>Brigadeiros e clássicos de festa, para deixar a mesa completa.</p><a href="#visite">Onde encomendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+        <article class="order-card"><span class="num">03</span><h3>Bolos e tortas</h3><p>Tortas doces inteiras e bolos para o café da tarde ou para presentear.</p><a href="#visite">Onde encomendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+        <article class="order-card"><span class="num">04</span><h3>Pizzas</h3><p>Borda dourada e recheio generoso, para comer na padaria ou levar para casa.</p><a href="#visite">Onde encomendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+      </div>
+
+      <ol class="steps" data-reveal>
+        <li><b>Escolha o que quer</b><span>Veja o cardápio e anote itens e quantidades.</span></li>
+        <li><b>Fale com a equipe na padaria</b><span>Combine data, horário e forma de pagamento direto no balcão.</span></li>
+        <li><b>Retire fresquinho</b><span>No dia combinado, é só passar na padaria e levar para casa.</span></li>
+      </ol>
+
+      <div class="orders-foot" data-reveal>
+        <p>As encomendas são feitas pessoalmente na padaria. Prazos e valores são combinados de acordo com o pedido.</p>
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=-15.9636759,-47.8185529" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </section>
+
+    <!-- ===== Visite ===== -->
+    <section class="section visit" id="visite" aria-labelledby="visite-title">
+      <div class="visit-grid">
+        <div class="visit-info" data-reveal>
+          <p class="eyebrow">Visite</p>
+          <h2 id="visite-title" class="section-title">Venha tomar um <em>café</em>.</h2>
+
+          <div class="visit-block">
+            <h3>Endereço</h3>
+            <p>Comercial Alpha Center · DF-140<small>SH Tororó, Jardim Botânico · Brasília – DF · 72595-630</small></p>
+          </div>
+
+          <div class="visit-block">
+            <h3>Horário</h3>
+            <p class="open-status" id="open-status" aria-live="polite"><i></i><span>Confira os horários</span></p>
+            <table class="hours" id="hours">
+              <tr data-days="1,2,3,4,5,6"><td>Segunda a sábado</td><td>7h às 20h</td></tr>
+              <tr data-days="0"><td>Domingo</td><td>7h às 19h</td></tr>
+            </table>
+            <p class="hours-note">Em feriados o horário pode variar.</p>
+          </div>
+
+          <div class="visit-block">
+            <h3>Por aqui</h3>
+            <ul class="chips">
+              <li>Estacionamento gratuito</li>
+              <li>Acessível para cadeirantes</li>
+              <li>Cadeirinhas para crianças</li>
+              <li>Aceita reservas</li>
+              <li>Cartão, débito e aproximação</li>
+              <li>Banheiro na galeria</li>
+            </ul>
+          </div>
+
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=-15.9636759,-47.8185529" target="_blank" rel="noopener">Como chegar</a>
+            <a class="btn btn-ghost" href="https://wa.me/5561996933135" target="_blank" rel="noopener">Contato no WhatsApp</a>
+          </div>
+          <p class="visit-note">O WhatsApp é um canal de contato e informações. Pedidos e encomendas são feitos pessoalmente na padaria.</p>
+        </div>
+
+        <div class="visit-map" data-reveal>
+          <iframe title="Mapa: SELETA no Comercial Alpha Center, Jardim Botânico" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=-15.9636759,-47.8185529&z=16&hl=pt-BR&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-seleta.svg" alt="SELETA Pães e Confeitaria" width="132" height="113" loading="lazy">
+        <p>Pães e confeitaria, à mesa de todo dia.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#encomendas">Encomendas</a></li>
+          <li><a href="#visite">Visite</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="https://wa.me/5561996933135" target="_blank" rel="noopener">Contato · WhatsApp (61) 99693-3135</a></li>
+          <li><a href="https://m.facebook.com/pages/Padaria-Seleta-Df-140-Alpha-Center/1435182666727094" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&destination=-15.9636759,-47.8185529" target="_blank" rel="noopener">Como chegar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <ul>
+          <li>Segunda a sábado · 7h às 20h</li>
+          <li>Domingo · 7h às 19h</li>
+          <li>Comercial Alpha Center · DF-140<br>Jardim Botânico, Brasília – DF</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="ano">2026</span> SELETA Pães e Confeitaria. Todos os direitos reservados.</span>
+      <span>Site por <a href="https://bsaux.com.br" target="_blank" rel="noopener">BSA Tecnologia</a></span>
+    </div>
+  </footer>
+
 
   <script>
     (function(){
@@ -810,6 +1087,40 @@
       },{rootMargin:'-45% 0px -50% 0px'});
       links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)io.observe(el)});
     })();
+
+    /* ===== Revelar seções ao rolar ===== */
+    (function(){
+      var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
+      if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return}
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target)}});
+      },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(e){io.observe(e)});
+    })();
+
+    /* ===== Aberto agora (horário de Brasília) ===== */
+    (function(){
+      var box=document.getElementById('open-status');if(!box)return;
+      var sched={0:[7,19],1:[7,20],2:[7,20],3:[7,20],4:[7,20],5:[7,20],6:[7,20]};
+      function now(){
+        var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+        var o={};p.forEach(function(x){o[x.type]=x.value});
+        var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+        return {d:days[o.weekday],m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+      }
+      function update(){
+        var n=now(),s=sched[n.d],open=n.m>=s[0]*60&&n.m<s[1]*60;
+        box.className='open-status '+(open?'is-open':'is-closed');
+        box.querySelector('span').textContent=open?('Aberto agora · fecha às '+s[1]+'h'):'Fechado agora';
+        [].forEach.call(document.querySelectorAll('#hours tr'),function(tr){
+          tr.classList.toggle('is-today',tr.dataset.days.split(',').indexOf(String(n.d))>-1);
+        });
+      }
+      update();setInterval(update,60000);
+    })();
+
+    /* ano do rodapé */
+    (function(){var a=document.getElementById('ano');if(a)a.textContent=new Date().getFullYear()})();
   </script>
 </body>
 </html>

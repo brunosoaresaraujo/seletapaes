@@ -14,7 +14,11 @@ assets/           imagens em WebP + logo
 ## Seções
 
 - **Hero** — menu fixo e slider em tela cheia (pães, pizzas, frango assado).
-- **Cardápio** — abas por categoria, destaques e pedido pelo WhatsApp.
+- **Cardápio** — abas por categoria, destaques e convite para visitar a padaria.
+- **Sobre** — texto institucional, pilares e selo de avaliação do Google.
+- **Encomendas** — itens sob encomenda, passo a passo (encomendas feitas na padaria) e botão "Como chegar".
+- **Visite** — endereço, horário com status "aberto agora", mapa, como chegar e WhatsApp apenas como contato.
+- **Rodapé** — navegação, contato, horário e crédito BSA Tecnologia.
 
 ## Identidade visual
 
@@ -23,9 +27,11 @@ assets/           imagens em WebP + logo
 | Creme | `#F7F2E8` | fundo principal |
 | Papel | `#FFFCF6` | fundo de apoio |
 | Trigo | `#E8D7B7` | superfícies secundárias |
-| Dourado | `#C69B52` | filetes e pequenos acentos |
+| Dourado | `#C5901A` | filetes e pequenos acentos |
 | Mel tostado | `#75501E` | CTA e links |
-| Carvão | `#25211B` | texto principal |
+| Carvão | `#231F20` | texto principal |
+
+Logo: vetor fiel da "Assinatura Preferencial" do cliente (`assets/logo-seleta.svg`; PNG/WebP transparentes e favicons gerados dela). Cores da marca: preto `#231F20`, laranja do forno `#CC800C`, dourado dos filetes `#C5901A`.
 
 Tipografia: **Cormorant Garamond** (títulos) e **Work Sans** (texto e interface), via Google Fonts.
 
